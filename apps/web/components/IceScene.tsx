@@ -2,7 +2,7 @@
 
 import { ContactShadows, Environment, Float, Html, OrbitControls, useGLTF } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Box3, Color, Group, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, Vector3 } from "three";
+import { Box3, Group, Mesh, Vector3 } from "three";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 
 type SceneProps = {
@@ -14,69 +14,30 @@ type SceneProps = {
   onReady: () => void;
 };
 
-function ProductPair({
+function ProductModel({
   flavorName,
-  flavorColor,
   viewAngle,
   onReady,
-}: Pick<SceneProps, "flavorName" | "flavorColor" | "viewAngle" | "onReady">) {
+}: Pick<SceneProps, "flavorName" | "viewAngle" | "onReady">) {
   const { scene } = useGLTF("/models/ice-club.glb");
   const group = useRef<Group>(null);
   const [hovered, setHovered] = useState(false);
   const flavorStart = useRef(0);
   const currentFlavor = useRef(flavorName);
-  const objects = useMemo(() => {
+  const object = useMemo(() => {
     const root = scene.clone(true);
-    const copies = [root, root.clone(true)];
-    copies.forEach((copy) => {
-      copy.traverse((node) => {
-        if (node instanceof Mesh) {
-          node.castShadow = true;
-          node.receiveShadow = true;
-          node.material = Array.isArray(node.material)
-            ? node.material.map((material) => material.clone())
-            : node.material.clone();
-        }
-      });
+    root.traverse((node) => {
+      if (node instanceof Mesh) {
+        node.castShadow = true;
+        node.receiveShadow = true;
+      }
     });
-    return copies;
+    return root;
   }, [scene]);
 
-  const paintMaterials = useMemo(
-    () =>
-      objects.map((copy) => {
-        const materials: MeshStandardMaterial[] = [];
-        copy.traverse((node) => {
-          if (!(node instanceof Mesh)) return;
-          (Array.isArray(node.material) ? node.material : [node.material]).forEach(
-            (material) => {
-              if (material instanceof MeshStandardMaterial && !material.map) {
-                materials.push(material);
-              }
-            },
-          );
-        });
-        return materials;
-      }),
-    [objects],
-  );
-
   useEffect(() => {
-    paintMaterials.forEach((materials, index) => {
-      const tint = index === 0 ? flavorColor : "#e2faff";
-      materials.forEach((material) => {
-          material.userData.iceTargetColor = new Color(tint);
-          const physical = material as MeshPhysicalMaterial;
-          physical.roughness = 0.15;
-          physical.transmission = 0.6;
-          physical.thickness = 0.7;
-          physical.ior = 1.3;
-          physical.clearcoat = 1;
-          physical.clearcoatRoughness = 0.08;
-      });
-    });
     onReady();
-  }, [flavorColor, onReady, paintMaterials]);
+  }, [onReady]);
 
   useEffect(() => {
     if (currentFlavor.current !== flavorName) {
@@ -84,20 +45,6 @@ function ProductPair({
       flavorStart.current = 0;
     }
   }, [flavorName]);
-
-  useEffect(
-    () => () => {
-      objects.forEach((copy) =>
-        copy.traverse((node) => {
-          if (!(node instanceof Mesh)) return;
-          (Array.isArray(node.material) ? node.material : [node.material]).forEach(
-            (material) => material.dispose(),
-          );
-        }),
-      );
-    },
-    [objects],
-  );
 
   useEffect(() => {
     if (!group.current || !viewAngle) return;
@@ -108,15 +55,6 @@ function ProductPair({
   useFrame((state, delta) => {
     if (!group.current) return;
     flavorStart.current = Math.min(0.7, flavorStart.current + delta);
-    paintMaterials.forEach((materials) =>
-      materials.forEach((material) => {
-        const target = material.userData.iceTargetColor as Color | undefined;
-        if (target) {
-          const amount = 1 - Math.exp(-delta / 0.58);
-          material.color.lerp(target, amount);
-        }
-      }),
-    );
     const targetX = state.pointer.y * 0.11;
     const targetY = (viewAngle === "Espalda" ? Math.PI : viewAngle === "Detalle" ? 0.72 : 0) + state.pointer.x * 0.16;
     group.current.rotation.x += (targetX - group.current.rotation.x) * delta * 2;
@@ -129,36 +67,26 @@ function ProductPair({
   });
 
   const bounds = useMemo(() => {
-    const box = new Vector3();
-    const first = objects[0];
-    first.updateMatrixWorld(true);
-    const boundsBox = new Box3().setFromObject(first);
-    boundsBox.getSize(box);
-    const maxAxis = Math.max(box.x, box.y, box.z) || 1;
+    object.updateMatrixWorld(true);
+    const boundsBox = new Box3().setFromObject(object);
+    const size = boundsBox.getSize(new Vector3());
+    const maxAxis = Math.max(size.x, size.y, size.z) || 1;
     return { center: boundsBox.getCenter(new Vector3()), scale: 2.45 / maxAxis };
-  }, [objects]);
+  }, [object]);
 
   return (
     <group scale={bounds.scale} position={[0, -0.15, 0]}>
-      <group ref={group}>
-        <group position={[-0.58 / bounds.scale, 0, 0]} rotation={[0.08, -0.32, -0.12]}>
-          <primitive
-            object={objects[0]}
-            position={[-bounds.center.x, -bounds.center.y, -bounds.center.z]}
-            onPointerOver={() => setHovered(true)}
-            onPointerOut={() => setHovered(false)}
-          />
-        </group>
-        <group position={[0.58 / bounds.scale, 0, 0]} rotation={[-0.08, 0.42, 0.12]}>
-          <primitive
-            object={objects[1]}
-            position={[-bounds.center.x, -bounds.center.y, -bounds.center.z]}
-            onPointerOver={() => setHovered(true)}
-            onPointerOut={() => setHovered(false)}
-          />
-        </group>
+      <group
+        ref={group}
+        onPointerOver={() => setHovered(true)}
+        onPointerOut={() => setHovered(false)}
+      >
+        <primitive
+          object={object}
+          position={[-bounds.center.x, -bounds.center.y, -bounds.center.z]}
+        />
       </group>
-      <Html position={[0, -1.7 / bounds.scale, 0]} center>
+      <Html position={[0, -1.55 / bounds.scale, 0]} center>
         <span className="model-flavor-label">{flavorName}</span>
       </Html>
     </group>
@@ -200,7 +128,7 @@ export default function IceScene(props: SceneProps) {
       <Suspense fallback={null}>
         <Environment preset="city" />
         <Float speed={1.3} rotationIntensity={0.08} floatIntensity={0.28}>
-          <ProductPair {...props} />
+          <ProductModel {...props} />
         </Float>
         <ContactShadows
           position={[0, -1.45, 0]}

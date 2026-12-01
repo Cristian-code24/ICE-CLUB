@@ -6,15 +6,11 @@ export type Flavor = {
   price: number;
   color: string;
   image: string;
+  categories: FlavorCategory[];
+  characteristics: string[];
 };
 
-export type DeliveryPoint = {
-  id: string;
-  name: string;
-  x: number;
-  y: number;
-  eta: number;
-};
+export type FlavorCategory = "cremoso" | "frutal";
 
 export const flavors: Flavor[] = [
   {
@@ -25,6 +21,8 @@ export const flavors: Flavor[] = [
     price: 2,
     color: "#e8a24a",
     image: "/assets/ice-pops.jpg",
+    categories: ["cremoso"],
+    characteristics: ["Lúcuma peruana", "Textura cremosa"],
   },
   {
     id: "fresa",
@@ -34,6 +32,8 @@ export const flavors: Flavor[] = [
     price: 1.5,
     color: "#f472b6",
     image: "/assets/ice-pops.jpg",
+    categories: ["cremoso", "frutal"],
+    characteristics: ["Fresa", "Centro suave"],
   },
   {
     id: "mango",
@@ -43,6 +43,8 @@ export const flavors: Flavor[] = [
     price: 2,
     color: "#f6c854",
     image: "/assets/assorted-pops.webp",
+    categories: ["frutal"],
+    characteristics: ["Mango maduro", "Toque de menta"],
   },
   {
     id: "maracuya",
@@ -52,6 +54,8 @@ export const flavors: Flavor[] = [
     price: 1.5,
     color: "#f5a444",
     image: "/assets/assorted-pops.webp",
+    categories: ["frutal"],
+    characteristics: ["Maracuyá intenso", "Ácido y refrescante"],
   },
   {
     id: "coco",
@@ -61,15 +65,7 @@ export const flavors: Flavor[] = [
     price: 2,
     color: "#c5e8e8",
     image: "/assets/ice-pop-pair.png",
+    categories: ["cremoso"],
+    characteristics: ["Coco", "Suave y artesanal"],
   },
-];
-
-export const deliveryPoints: DeliveryPoint[] = [
-  { id: "fisi", name: "FISI", x: 27, y: 29, eta: 8 },
-  { id: "economia", name: "Economía", x: 64, y: 24, eta: 10 },
-  { id: "ciencias", name: "Ciencias", x: 73, y: 52, eta: 12 },
-  { id: "medicina", name: "Medicina", x: 42, y: 45, eta: 9 },
-  { id: "citfsn", name: "CITFSN", x: 25, y: 69, eta: 14 },
-  { id: "agraria", name: "Agraria", x: 54, y: 76, eta: 15 },
-  { id: "educacion", name: "Educación", x: 82, y: 77, eta: 11 },
 ];

@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   metadataBase: siteUrl,
   title: "ICE CLUB | Marcianos gourmet artesanos",
   description:
-    "Marcianos artesanales, heladitos y mucha frescura. Pide en tu facultad de la UNJFSC, Huacho.",
+    "Explora el catálogo ICE CLUB de marcianos artesanales hechos en Huacho y coordina tu pedido directamente por WhatsApp.",
   applicationName: "ICE CLUB",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "ICE CLUB | Marcianos gourmet artesanos",
-    description: "Tu antojo helado, directo a tu salón en la UNJFSC.",
+    description: "Elige tus sabores ICE CLUB y coordina disponibilidad y entrega por WhatsApp.",
     images: ["/assets/ice-pop-pair.png"],
     locale: "es_PE",
     type: "website",
