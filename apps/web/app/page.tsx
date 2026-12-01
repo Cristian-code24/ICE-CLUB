@@ -29,7 +29,7 @@ import {
   type FlavorCategory,
 } from "@/data/mock";
 
-const defaultWhatsAppNumber = "9279877141";
+const defaultWhatsAppNumber = "927977141";
 const filters: Array<{ label: string; value: FlavorCategory | "todos" }> = [
   { label: "Todos los sabores", value: "todos" },
   { label: "Cremosos", value: "cremoso" },
@@ -250,7 +250,7 @@ export default function Home() {
           rel="noreferrer"
         >
           <MessageCircle size={17} />
-          <span>Escríbenos</span>
+          <span>WhatsApp</span>
         </a>
       </header>
 

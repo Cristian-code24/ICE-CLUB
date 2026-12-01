@@ -88,14 +88,16 @@ main { overflow: hidden; }
 .header-whatsapp {
   min-height: 42px;
   padding: 0 15px;
-  border: 1px solid rgba(140, 232, 231, .36);
+  border: 1px solid rgba(72, 230, 129, .5);
   border-radius: 13px;
-  color: var(--ice-bright);
+  background: linear-gradient(135deg, #39e27b, #20c765);
+  color: #062b19;
   font-size: 11px;
   font-weight: 700;
-  transition: background .2s ease, transform .2s ease;
+  box-shadow: 0 8px 22px rgba(32, 199, 101, .16);
+  transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
 }
-.header-whatsapp:hover { transform: translateY(-1px); background: rgba(140, 232, 231, .1); }
+.header-whatsapp:hover { transform: translateY(-2px); background: linear-gradient(135deg, #4bea8b, #27d16d); box-shadow: 0 11px 26px rgba(32, 199, 101, .26); }
 .hero {
   position: relative;
   min-height: 590px;
@@ -297,7 +299,8 @@ main { overflow: hidden; }
 .coordination-form input { min-height: 41px; }
 .coordination-form input:focus, .coordination-form textarea:focus { border-color: rgba(140, 232, 231, .58); outline: none; }
 .coordination-form input::placeholder, .coordination-form textarea::placeholder { color: #799398; }
-.order-submit { width: 100%; margin-top: 2px; }
+.order-submit { width: 100%; margin-top: 2px; background: linear-gradient(120deg, #39e27b, #20c765); color: #062b19; }
+.order-submit:hover { background: linear-gradient(120deg, #4bea8b, #27d16d); }
 .form-note { margin: -4px 0 0; color: #8fa9ac; font-size: 8px; line-height: 1.6; text-align: center; }
 .team-section { padding: 56px 0 62px; border-top: 1px solid var(--line); }
 .team-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 22px; }
@@ -338,7 +341,7 @@ main { overflow: hidden; }
 .footer-brand strong { font-size: 12px; }
 .footer-brand small { font-size: 8px; }
 .site-footer > p { margin: 0; color: #86a1a5; font-size: 9px; line-height: 1.7; text-align: center; }
-.footer-whatsapp { color: #a8d7ce; font-size: 10px; }
+.footer-whatsapp { color: #59e58b; font-size: 10px; }
 .toast { position: fixed; z-index: 20; right: 20px; bottom: 20px; display: flex; align-items: center; gap: 9px; padding: 12px 15px; border: 1px solid rgba(140, 232, 231, .24); border-radius: 12px; background: rgba(13, 48, 57, .96); color: #dcf4e9; box-shadow: 0 12px 35px rgba(0, 0, 0, .24); font-size: 10px; }
 .toast svg { color: var(--ice); }
 @keyframes float-gently { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }

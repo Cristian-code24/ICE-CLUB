@@ -20,7 +20,7 @@ Abre `http://localhost:3000`. `npm run build` genera una exportación web estát
 
    ```env
    NEXT_PUBLIC_SITE_URL=https://tu-dominio.pe
-   NEXT_PUBLIC_WHATSAPP_NUMBER=519279877141
+   NEXT_PUBLIC_WHATSAPP_NUMBER=51927977141
    NEXT_PUBLIC_SUPABASE_URL=https://tu-proyecto.supabase.co
    NEXT_PUBLIC_SUPABASE_ANON_KEY=tu-clave-publica
    ```
@@ -39,7 +39,7 @@ La experiencia de catálogo no carga ni renderiza el modelo 3D. El GLB de `apps/
 ## Assets y supuestos pendientes
 
 - Se copiaron a `apps/web/public/assets/` las fotos de producto y el logo `logo-ice-club.jpeg`; los originales en `apps/web/fotos/` no se modificaron.
-- `NEXT_PUBLIC_WHATSAPP_NUMBER` acepta el número peruano con o sin prefijo `51`, espacios o `+`; el fallback actual es `9279877141`. Revisa el número antes del despliegue.
+- `NEXT_PUBLIC_WHATSAPP_NUMBER` acepta el número peruano con o sin prefijo `51`, espacios o `+`; el fallback actual es `927977141`. Revisa el número antes del despliegue.
 - Actualiza el enlace de Instagram cuando esté disponible la cuenta comercial.
 - Para la siguiente iteración, confirma los precios antes de cambiarlos, define si el logo actual será el definitivo y prepara el copy de TikTok/proyecto de Economía.
 - Define `NEXT_PUBLIC_SITE_URL` con el dominio final y reemplaza `iceclub.example` en `apps/web/app/robots.ts` y `apps/web/app/sitemap.ts`.
