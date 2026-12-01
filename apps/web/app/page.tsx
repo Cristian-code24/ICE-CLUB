@@ -214,6 +214,14 @@ export default function Home() {
 
   return (
     <main>
+      <div className="snowfall" aria-hidden="true">
+        <Snowflake className="snowflake snowflake-one" />
+        <Snowflake className="snowflake snowflake-two" />
+        <Snowflake className="snowflake snowflake-three" />
+        <Snowflake className="snowflake snowflake-four" />
+        <Snowflake className="snowflake snowflake-five" />
+        <Snowflake className="snowflake snowflake-six" />
+      </div>
       <header className="site-header">
         <a className="brand" href="#inicio" aria-label="ICE CLUB, ir al inicio">
           <Image
@@ -255,7 +263,12 @@ export default function Home() {
       </header>
 
       <section className="hero page-width" id="inicio">
-        <div className="hero-copy">
+        <motion.div
+          className="hero-copy"
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.65, ease: "easeOut" }}
+        >
           <span className="eyebrow"><Sparkles size={14} /> HECHOS CON CARIÑO EN HUACHO</span>
           <h1>EL ANTOJO<br /><em>MÁS CÓSMICO</em><br />DEL CAMPUS.</h1>
           <p>
@@ -272,8 +285,18 @@ export default function Home() {
             <span className="proof-mark"><Check size={16} /></span>
             <span><strong>Trato directo</strong><small>Coordinamos contigo antes de preparar</small></span>
           </div>
-        </div>
-        <div className="hero-visual">
+        </motion.div>
+        <motion.div
+          className="hero-visual"
+          initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          whileHover={prefersReducedMotion ? undefined : { y: -5 }}
+          transition={{
+            duration: prefersReducedMotion ? 0 : 0.75,
+            delay: prefersReducedMotion ? 0 : 0.1,
+            ease: "easeOut",
+          }}
+        >
           <div className="hero-orbit hero-orbit-one" />
           <div className="hero-orbit hero-orbit-two" />
           <div className="hero-image">
@@ -290,21 +313,35 @@ export default function Home() {
             <span className="caption-dot" />
             <span><small>ELIGE TU FAVORITO</small><strong>Hay un sabor para cada antojo</strong></span>
           </div>
-        </div>
+        </motion.div>
         <a className="hero-scroll" href="#catalogo">DESCUBRE EL CATÁLOGO <ArrowDown size={14} /></a>
       </section>
 
       <section className="catalog-section page-width" id="catalogo">
-        <div className="section-heading">
+        <motion.div
+          className="section-heading"
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.5 }}
+        >
           <div>
             <span className="eyebrow"><span className="section-index">01</span> LA VITRINA</span>
             <h2>¿Cuál se te <em>antoja?</em></h2>
             <p>Elige tu sabor y arma una selección para coordinar por WhatsApp.</p>
           </div>
           <span className="catalog-count">{flavors.length} sabores artesanales</span>
-        </div>
+        </motion.div>
 
-        <div className="filter-row" role="group" aria-label="Filtrar sabores">
+        <motion.div
+          className="filter-row"
+          role="group"
+          aria-label="Filtrar sabores"
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.4 }}
+        >
           {filters.map((filter) => (
             <button
               className={`filter-button ${activeFilter === filter.value ? "filter-active" : ""}`}
@@ -316,7 +353,7 @@ export default function Home() {
               {filter.label}
             </button>
           ))}
-        </div>
+        </motion.div>
 
         <motion.div className="product-grid" layout>
           <AnimatePresence mode="popLayout">
@@ -328,9 +365,13 @@ export default function Home() {
                   key={flavor.id}
                   layout
                   initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.18 }}
                   exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
-                  transition={{ duration: prefersReducedMotion ? 0 : 0.24, delay: index * 0.025 }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : 0.24,
+                    delay: prefersReducedMotion ? 0 : index * 0.025,
+                  }}
                 >
                   <div className="product-image" style={{ "--flavor-color": flavor.color } as CSSProperties}>
                     <Image
@@ -391,7 +432,13 @@ export default function Home() {
       </section>
 
       <section className="order-section page-width" id="pedido">
-        <div className="order-intro">
+        <motion.div
+          className="order-intro"
+          initial={prefersReducedMotion ? false : { opacity: 0, x: -18 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.5 }}
+        >
           <span className="eyebrow"><span className="section-index">02</span> COORDINACIÓN DIRECTA</span>
           <h2>Tu selección,<br /><em>sin complicaciones.</em></h2>
           <p>
@@ -402,8 +449,17 @@ export default function Home() {
             <MessageCircle size={18} />
             <span><strong>Primero conversamos</strong><small>Tu mensaje no confirma automáticamente el pedido.</small></span>
           </div>
-        </div>
-        <div className="order-panel glass">
+        </motion.div>
+        <motion.div
+          className="order-panel glass"
+          initial={prefersReducedMotion ? false : { opacity: 0, x: 18 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{
+            duration: prefersReducedMotion ? 0 : 0.5,
+            delay: prefersReducedMotion ? 0 : 0.08,
+          }}
+        >
           <div className="order-panel-heading">
             <div><span className="panel-kicker">TU PEDIDO</span><h3>Sabores elegidos</h3></div>
             <span className="selection-count"><ShoppingBag size={15} /> {selectedCount}</span>
@@ -448,17 +504,23 @@ export default function Home() {
             </button>
             <p className="form-note">Se abrirá WhatsApp con el resumen para revisar y enviar.</p>
           </form>
-        </div>
+        </motion.div>
       </section>
 
       <section className="team-section page-width" id="equipo" aria-labelledby="team-title">
-        <div className="team-heading">
+        <motion.div
+          className="team-heading"
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.45 }}
+        >
           <div>
             <span className="eyebrow"><span className="section-index">03</span> CRÉDITOS DEL PROYECTO</span>
             <h2 id="team-title">Nuestro <em>equipo.</em></h2>
           </div>
           <p>Ice Club es un proyecto de emprendimiento estudiantil desarrollado en el curso de Economía.</p>
-        </div>
+        </motion.div>
         <motion.div className="team-grid">
           {teamMembers.map((member, index) => (
             <motion.article
@@ -481,7 +543,13 @@ export default function Home() {
         </motion.div>
       </section>
 
-      <footer className="site-footer page-width">
+      <motion.footer
+        className="site-footer page-width"
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{ duration: prefersReducedMotion ? 0 : 0.4 }}
+      >
         <a className="brand footer-brand" href="#inicio">
           <Image src="/assets/logo-ice-club.jpeg" alt="" width={45} height={45} className="brand-logo" />
           <span><strong>ICE CLUB</strong><small>Marcianos artesanales</small></span>
@@ -499,7 +567,7 @@ export default function Home() {
           target="_blank"
           rel="noreferrer"
         ><MessageCircle size={16} /> Escríbenos</a>
-      </footer>
+      </motion.footer>
 
       <AnimatePresence>
         {notice && (
